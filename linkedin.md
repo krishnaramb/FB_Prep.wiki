@@ -15,6 +15,8 @@
 * Take part of a log file, export to CSV
 * wanted me to solve a pretty messy problem processing a spreadsheet input with an online algorithm in python to print a set of tables using maps it in linear time,.
 * How do you write a regular expression for some silly pattern in Python
+* erview Questions
+* Write a program which prints out all numbers between 1 and 100. When the program would print out a number exactly divisible by 4, print "Linked" instead. When it would print out a number exactly divisible by 6, print "In" instead. When it would print out a number exactly divisible by both 4 and 6, print "LinkedIn."
 
 ### conceptual and design interview
 * 2 conceptual/design interviews. Many questions on systems knowledge ( networks, OS, linux, ssl, etc). To prepare: read the networks: top down approach book. For linux, do unix and linux sys admins handbook. For system design, google "system design primer". Its a github link.
@@ -61,7 +63,7 @@ if (strstr($r-&gt;filename, "challenge4.shtml") != NULL) {
     SIGSEGV
 }
 
-Just point out to them that, yeah, it's segfaulting when I ask for that file.  
+Just point out to them that, yeah, it's **segfaulting** when I ask for that file.  
 8 Answers
 Show Less
 There was a paper presented to you with a number of nagios alerts and you had to rate them in the order you would approach fixing them.
@@ -71,6 +73,9 @@ For example, one of them was a production host being 100% offline.
 Another was an environment alert about an entire cab that was overheating. Another was the tablet vip being down, another was a load average for the main website being really high.
 
 There were also a number of them that were QPS (queries per sec) related and included several security related alerts like XSS QPS and failed logins QPS
+* Linux kernel internals got pretty in depth, as did questions about system architecture for high-performance websites
+* You need to distribute a terabyte of data from a single  server to 10,000 nodes, and then keep that data up to date. It takes several hours to copy the data just to one server. How would you do this so that it didn't take 20,000 hours to update all the servers? Also, how would you make sure that the file wasn't corrupted during the copy?
+  - some answer in the glassdoor page as well
 
 ### system
 * Describe what happens when you do "curl".?
@@ -104,6 +109,32 @@ Linked, in and LinkedIn instead of Fizz, buz and fizzbuzz.
 * what is the name of the protocols for blahblah...
 * Question about shell, tcp/ip and Linux internal( fork, etc.)  
 * They asked me about Bash Shell, https, IPv4, etc.
+* The interview process consists of two phone screens: a technical phone screen and then a programming-oriented phone screen. The technical phone screen covered a lot of questions that basically boil down to: do you know what's going on on your systems? For example, what can you glean from the Apache logs on a webserver, and how would you know how performance was being impacted. (too many users hitting the server, or not enough resources allocated, etc)
+There were also operating system level questions. A few off the top of my head:
+- If you have an executable program (a binary) and you made a copy of that program, and then changed permissions on the copy, would a diff show that the file had been changed?
+- When you run a program from the shell, why doesn't the program log you out when it's done running? If you wanted this behavior, how would you run the program? (answer: exec)
+- Talk me through what happens when you make an ssh connection to a remote machine. Be able to be specific, such as the identification string exchange, algorithm negotiation, key exchange, etc.
+- Name as many TCP flags as you can. (URG, ACK, PSH, RST, SYN, FIN - mnemonic: Unskilled Attackers Pester Real Security Folks.)
+- What protocol(s) do/does DNS use when you run an nslookup. (answer: normally UDP, but TCP is used for zone transfers and if a record is too long to be returned via UDP)
+- Describe the difference between TCP and UDP, advantages and disadvantages of both.
+- When I try to connected to a remote machine using (for example) ssh, how does ssh know how to get to that remote machine. (be able to describe routing, default routes, and host name lookup.)
+The programming portion of the interview tests your ability to program in the scripting language of your choice. You can use common languages such as Perl, Python, Ruby, or PHP. You cannot use Bash or other shell interpreters (no sh, ksh, csh, etc)
+This part of the interview tripped me up a little bit, as most of my programming is oriented towards systems engineering problems. I write scripts to parse logs, distribute files, perform backups, etc. I don't do a lot of CS type programming. Unfortunately, the screener threw several of these types of problems at me, and it kinda threw me for a loop. I was able to solve these problems, but I'm sure I didn't instill the screener with a lot of confidence.
+- Write a perl program that prints a 12x12 multiplication table matrix.
+- Write a program that reverses the contents of a file, byte for byte.
+- Write a program that counts from 1 to 100. For each number, print a certain string if the number is evenly divisible by 6. Print a different string if the number is evenly divisible by 4. Print yet another string if the number is evenly divisible by 24. If none of these cases match, print the number.
+- Write a program that descends through a directory tree and prints all files. (hint: recursion is your friend here.)
+- Given an Apache log file, print the timestamp hour, minute, and second, followed by the number of times any log entry occurs during that time. (hint: if you're programming in perl, a hashed array works great here.)
+* Asked me how the kernel new to connect to a remote machine . Wasn't too sure if they were asking the lower level c calls, general OS theory, or just basic files / networking components (routing table). Also asked basic monitoring questions like how to monitor query times (bonked on this, just couldn't think well being nervous)
+* sysadmin basics, how's the boot process for a linux machine.
+* System Design questions revolving around implementing a file server system.
+* Questions on DBMS, OS, Linux/Unix and projects mentioned in resume.  
+* Questions on Inode, bootstrap, filesystems, congestion  control etc.
+* Multiple Choice questions included questions from Data structures, DBMS, OS and Computer Networks.
+* First we started with operating system - questions about paging, swapping, what is virtual memory etc. Then Computer Networks - What is difference between tcp/udp, which one is used in live streaming and paid subscriptions. How connection is established between nodes etc. In Java, he asked me the internal working of garbage collector and finally how B-Tree works internally and need of threading.
+*  He has also asked some basic DNS lookup question, linux questions about what system calls related to listing files and what tool you can use to check I/O load. * HTTP browser request, how to monitor a website, to distribute loads of files fast and accurrately.
+
+
 ### generic
 * What is the most rewarding problem that you've overcome in your work?  
 * What problem did you solve in your career that you are most proud of.  
